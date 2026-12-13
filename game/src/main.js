@@ -239,8 +239,6 @@ function update(dt) {
   if (keys.has('shift') && player.moving > 0) oil = Math.max(0, oil - dt * 3);
   if (player.moving > 0) {
     player.moving = Math.max(0, player.moving - dt * speed);
-    const t = 1 - player.moving;
-    const fromX = player.tx - Math.sign(player.tx - player.px || 0);
     player.px += (player.tx - player.px) * Math.min(1, dt * speed * 1.6);
     player.py += (player.ty - player.py) * Math.min(1, dt * speed * 1.6);
     if (player.moving === 0) { player.px = player.tx; player.py = player.ty; onArrive(); }
@@ -556,7 +554,8 @@ function drawPanel() {
   ctx.fillText('Lantern oil', x + 22, yy); yy += 12;
   ctx.fillStyle = '#24365e'; roundRect(x + 22, yy, w - 44, 16, 8); ctx.fill();
   const og = ctx.createLinearGradient(x + 22, 0, x + w - 22, 0);
-  og.addColorStop(0, '#ff9d45'); og.addColorStop(1, '#ffd977');
+  if (oil < 25) { og.addColorStop(0, '#e0483e'); og.addColorStop(1, '#ff8a5c'); }
+  else { og.addColorStop(0, '#ff9d45'); og.addColorStop(1, '#ffd977'); }
   ctx.fillStyle = og;
   if (oil > 1) { roundRect(x + 22, yy, (w - 44) * oil / 100, 16, 8); ctx.fill(); }
   yy += 44;
